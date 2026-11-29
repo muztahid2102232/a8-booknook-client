@@ -1,25 +1,36 @@
 import Image from "next/image";
+import NavLink from "./NavLink";
 
 const Navbar = () => {
-  const navLinks = ["Home", "All Books", "Add Books", "My Books", "My Borrows"];
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "All Books", href: "/all-books" },
+    { name: "Add Books", href: "/add-books" },
+    { name: "My Books", href: "/my-books" },
+    { name: "My Borrows", href: "/my-borrows" },
+  ];
   return (
-    <div className="flex items-center justify-between gap-3.5">
+    <div className="flex items-center justify-between gap-3.5 px-10 py-5 bg-[#FFFFFF] border-b border-[#EAEAEA]">
       <Image
         alt="image"
-        width={150}
-        height={150}
+        width={200}
+        height={200}
         src="/booknook-logo-playfair.svg"
       />
-      <div className="flex gap-2.5 px-auto">
-        {navLinks.map((nav, ind) => (
-          <li className="list-none font-dmsans cursor-pointer" key={ind}>
-            {nav}
-          </li>
+      <div className="flex gap-14.5 px-auto">
+        {navLinks.map((nav) => (
+          <NavLink key={nav.href} href={nav.href}>
+            {nav.name}
+          </NavLink>
         ))}
       </div>
-      <div className="font-dmsans flex gap-1.5">
-        <button>Login</button>
-        <button>Register</button>
+      <div className="font-dmsans flex gap-7.5">
+        <button className="text-xl font-dmsans cursor-pointer border border-[#4F46E5] px-5 py-2 text-[#4F46E5]">
+          Login
+        </button>
+        <button className="text-xl font-dmsans cursor-pointer bg-[#4F46E5] text-[#FFFFFF] px-5 py-2 ">
+          Register
+        </button>
       </div>
     </div>
   );
