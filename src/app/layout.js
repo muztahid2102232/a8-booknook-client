@@ -2,6 +2,7 @@ import { DM_Sans } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col bg-[#FAFAFA]">
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );
