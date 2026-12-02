@@ -30,7 +30,6 @@ export default function AddBookPage() {
     const formElement = e.currentTarget;
     const formData = new FormData(formElement);
     const imageFile = formData.get("image");
-
     if (!category) {
       setError("Please select a category.");
       return;
@@ -54,27 +53,32 @@ export default function AddBookPage() {
       const uploadData = new FormData();
       uploadData.append("image", imageFile);
 
-      const uploadRes = await fetch("/api/upload", {
-        method: "POST",
-        body: uploadData,
-      });
+      const uploadRes = await fetch(
+        `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`,
+        {
+          method: "POST",
+          body: uploadData,
+        },
+      );
       const uploaded = await uploadRes.json();
+      console.log("Image upload response:", uploaded);
       if (!uploadRes.ok)
         throw new Error(uploaded.error || "Image upload failed.");
 
       // 2. Save the book in the database
-      const res = await fetch("/api/books", {
+      const res = await fetch(`http://localhost:5000/books`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title: formData.get("title"),
           author: formData.get("author"),
           category,
-          image: uploaded.url,
+          image: uploaded.data.url,
           description: formData.get("description"),
         }),
       });
       const data = await res.json();
+      console.log("Add book response:", data);
       if (!res.ok) throw new Error(data.error || "Could not add the book.");
 
       toast.success("Book added successfully!");
@@ -99,8 +103,8 @@ export default function AddBookPage() {
   }
 
   return (
-    <section className="flex justify-center bg-white px-6 py-12">
-      <form onSubmit={handleSubmit} className="w-full max-w-xl space-y-5">
+    <section className="flex justify-center bg-[#FAFAFA] px-6 py-12">
+      <form onSubmit={handleSubmit} className="w-full bg-[#FFFFFF] max-w-xl space-y-5 p-13.5 rounded-2xl">
         <div className="text-center mb-5">
           <h1 className="font-heading  text-4xl mb-1">Add a new book</h1>
           <p className="font-dmsans text-gray-500">
