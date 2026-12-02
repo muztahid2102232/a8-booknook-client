@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
@@ -8,8 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signIn } from "@/lib/auth-client";
+import { FcGoogle } from "react-icons/fc";
 
 export default function SignInPage() {
+  const router = useRouter();
   const [form, setForm] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
@@ -39,6 +42,7 @@ const data = Object.fromEntries(formData.entries());
     password: data.password,
   });
   console.log("User data:", UserData);
+  router.push("/"); 
     } catch (err) {
       setError("Login failed. Please try again.");
     } finally {
@@ -46,20 +50,28 @@ const data = Object.fromEntries(formData.entries());
     }
   }
 
+      async function handleGoogleSignUp() {
+        const resData = await signIn.social({
+          provider: "google",
+        });
+      }
+
   return (
-    <section className="grid min-h-[calc(100vh-80px)] md:grid-cols-2 p-15 rounded-r-full">
+    <section className="grid min-h-[calc(100vh-80px)] md:grid-cols-2 p-15">
       {/* Left: image (hidden on small screens) */}
-      <div className="relative hidden md:block">
+      <div className="relative hidden md:block rounded-bl-2xl rounded-tl-2xl">
         <Image
           src="/reading-books-1.jpg"
           alt="Books on a shelf"
           fill
-          priority
-          className="object-cover"
+          priority 
+          className="object-cover "
         />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-black/60" />
         <div className="absolute top-50 left-30 right-10 text-white">
-          <h2 className="font-dmsans text-4xl mb-2">Welcome back</h2>
+          <h2 className="font-dmsans text-4xl mb-2">
+            <span className="text-[#818CF8]">Welcome</span> back
+          </h2>
           <p className="font-dmsans text-lg text-[#E5E5E5]">
             Sign in to continue borrowing and sharing books.
           </p>
@@ -128,6 +140,21 @@ const data = Object.fromEntries(formData.entries());
           >
             {loading ? "Logging in..." : "Login"}
           </Button>
+                    <div className="flex items-center gap-3">
+                      <div className="h-px flex-1 bg-gray-200" />
+                      <span className="text-sm text-gray-500">or</span>
+                      <div className="h-px flex-1 bg-gray-200" />
+                    </div>
+          
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleGoogleSignUp}
+                      className="w-full"
+                    >
+                      <FcGoogle className="size-5" />
+                      Continue with Google
+                    </Button>
 
           <p className="text-center font-sans text-sm text-gray-500">
             Don&apos;t have an account?{" "}
