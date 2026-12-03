@@ -212,6 +212,7 @@ export default function RegisterPage() {
           src="/reading-books-3.jpg"
           alt="Books on a shelf"
           fill
+          sizes="100%"
           priority
           className="object-cover"
         />

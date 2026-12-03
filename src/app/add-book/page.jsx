@@ -26,6 +26,7 @@ export default function AddBookPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    console.log(session);
 
     const formElement = e.currentTarget;
     const formData = new FormData(formElement);

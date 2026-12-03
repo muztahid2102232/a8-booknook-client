@@ -64,6 +64,7 @@ const data = Object.fromEntries(formData.entries());
           src="/reading-books-1.jpg"
           alt="Books on a shelf"
           fill
+          sizes="100%"
           priority 
           className="object-cover "
         />
