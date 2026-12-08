@@ -32,7 +32,7 @@ export default function BookCard({ book }) {
 
         <Link
           href={`/all-books/${book._id}`}
-          className="mt-2 block rounded-full bg-[#818CF8] px-6 py-2.5 text-center font-sans text-base text-white transition-colors hover:bg-[#4338CA]"
+          className="mt-2 block rounded-full bg-[#6366F1] px-6 py-2.5 text-center font-sans text-base text-white transition-colors hover:bg-[#4338CA]"
         >
           View Details
         </Link>

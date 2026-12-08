@@ -198,7 +198,7 @@ export default function AddBookPage() {
         <Button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#818CF8] text-white hover:bg-[#6d78e6]"
+          className="w-full bg-[#6366F1] text-white hover:bg-[#6d78e6]"
         >
           {loading ? "Adding..." : "Add Book"}
         </Button>

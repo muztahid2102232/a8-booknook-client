@@ -71,7 +71,7 @@ const data = Object.fromEntries(formData.entries());
         <div className="absolute inset-0 bg-black/60" />
         <div className="absolute top-50 left-30 right-10 text-white">
           <h2 className="font-dmsans text-4xl mb-2">
-            <span className="text-[#818CF8]">Welcome</span> back
+            <span className="text-[#6366F1]">Welcome</span> back
           </h2>
           <p className="font-dmsans text-lg text-[#E5E5E5]">
             Sign in to continue borrowing and sharing books.
@@ -121,7 +121,7 @@ const data = Object.fromEntries(formData.entries());
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#818CF8]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#6366F1]"
               >
                 {showPassword ? (
                   <EyeOff className="size-4" />
@@ -159,7 +159,7 @@ const data = Object.fromEntries(formData.entries());
 
           <p className="text-center font-sans text-sm text-gray-500">
             Don&apos;t have an account?{" "}
-            <Link href="/register" className="text-[#818CF8] hover:underline">
+            <Link href="/register" className="text-[#6366F1] hover:underline">
               Register
             </Link>
           </p>

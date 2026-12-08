@@ -199,7 +199,7 @@ export default function RegisterPage() {
 
           <p className="text-center font-sans text-sm text-gray-500">
             Already have an account?{" "}
-            <Link href="/log-in" className="text-[#818CF8] hover:underline">
+            <Link href="/log-in" className="text-[#6366F1] hover:underline">
               Login
             </Link>
           </p>
@@ -219,7 +219,7 @@ export default function RegisterPage() {
         <div className="absolute inset-0 bg-black/60" />
         <div className="absolute top-50 left-30 right-10 text-white">
           <h2 className="font-heading text-4xl mb-2">
-            Join <span className="text-[#818CF8]">BookNook</span>{" "}
+            Join <span className="text-[#6366F1]">BookNook</span>{" "}
           </h2>
           <p className="font-dmsans text-lg text-[#E5E5E5]">
             Find your next favorite book and share your own.

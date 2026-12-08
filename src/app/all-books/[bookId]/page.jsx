@@ -9,6 +9,7 @@ async function getBook(bookId) {
       cache: "no-store",
     });
     const data = await res.json();
+    console.log("Fetched book data:", data);
     if (!res.ok) {
       return { book: null, error: data.error || "Could not load the book." };
     }
@@ -21,23 +22,19 @@ async function getBook(bookId) {
 export default async function BookDetailsPage({ params }) {
   const { bookId } = await params;
   const { book, error } = await getBook(bookId);
+  console.log("Book details:", book, "Error:", error);
 
   if (error || !book) {
     return (
       <div className="py-20 text-center font-sans">
         <p className="mb-4 text-red-500">{error || "Book not found."}</p>
-        <Link href="/all-books" className="text-[#818CF8] hover:underline">
+        <Link href="/all-books" className="text-[#6366F1] hover:underline">
           Back to all books
         </Link>
       </div>
     );
   }
 
-  const addedDate = new Date(book.createdAt).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
 
   const initial = book.userName?.charAt(0).toUpperCase() || "?";
 
@@ -45,7 +42,7 @@ export default async function BookDetailsPage({ params }) {
     <section className="mx-auto max-w-6xl px-6 py-12 md:px-10">
       <Link
         href="/all-books"
-        className="mb-8 inline-flex items-center gap-2 font-sans text-gray-500 transition-colors hover:text-[#818CF8]"
+        className="mb-8 inline-flex items-center gap-2 font-sans text-gray-500 transition-colors hover:text-[#6366F1]"
       >
         <ArrowLeft className="size-4" />
         Back to all books
@@ -100,10 +97,6 @@ export default async function BookDetailsPage({ params }) {
                 <p className="flex items-center gap-2 truncate text-sm text-gray-500">
                   <Mail className="size-4 shrink-0 text-[#818CF8]" />
                   {book.userEmail}
-                </p>
-                <p className="mt-1 flex items-center gap-2 text-sm text-gray-500">
-                  <Calendar className="size-4 shrink-0 text-[#818CF8]" />
-                  {addedDate}
                 </p>
               </div>
             </div>

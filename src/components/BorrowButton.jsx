@@ -24,7 +24,7 @@ export default function BorrowButton({ bookId }) {
       type="button"
       onClick={handleBorrow}
       disabled={loading}
-      className="w-full rounded-full bg-[#818CF8] px-8 py-3 font-sans text-lg text-white transition-colors hover:bg-[#6d78e6] disabled:opacity-60 md:w-fit"
+      className="w-full rounded-full bg-[#6366F1] px-8 py-3 font-sans text-lg text-white transition-colors hover:bg-[#4338CA] disabled:opacity-60 md:w-fit"
     >
       {loading ? "Borrowing..." : "Borrow This Book"}
     </button>
