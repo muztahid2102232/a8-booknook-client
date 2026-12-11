@@ -62,7 +62,6 @@ export default function AddBookPage() {
         },
       );
       const uploaded = await uploadRes.json();
-      console.log("Image upload response:", uploaded);
       if (!uploadRes.ok)
         throw new Error(uploaded.error || "Image upload failed.");
 
@@ -76,6 +75,7 @@ export default function AddBookPage() {
           category,
           image: uploaded.data.url,
           description: formData.get("description"),
+          userName: session.user.name,
         }),
       });
       const data = await res.json();

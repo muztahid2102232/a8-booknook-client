@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Mail } from "lucide-react";
+import { ArrowLeft, Mail } from "lucide-react";
 import BorrowButton from "@/components/BorrowButton";
 
 async function getBook(bookId) {
@@ -18,6 +18,7 @@ async function getBook(bookId) {
     return { book: null, error: "Could not load the book." };
   }
 }
+
 
 export default async function BookDetailsPage({ params }) {
   const { bookId } = await params;
@@ -37,7 +38,6 @@ export default async function BookDetailsPage({ params }) {
 
 
   const initial = book.userName?.charAt(0).toUpperCase() || "?";
-
   return (
     <section className="mx-auto max-w-6xl px-6 py-12 md:px-10">
       <Link
@@ -85,19 +85,12 @@ export default async function BookDetailsPage({ params }) {
 
           {/* Added by */}
           <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-            <h2 className="mb-4 font-sans text-sm font-medium uppercase tracking-wide text-gray-400">
+            <h2 className="mb-4 font-sans text-sm font-medium uppercase tracking-wide text-black">
               Added by
             </h2>
             <div className="flex items-center gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#818CF8] font-sans text-lg font-medium text-white">
-                {initial}
-              </div>
               <div className="min-w-0 font-sans">
-                <p className="truncate text-lg font-medium">{book.userName}</p>
-                <p className="flex items-center gap-2 truncate text-sm text-gray-500">
-                  <Mail className="size-4 shrink-0 text-[#818CF8]" />
-                  {book.userEmail}
-                </p>
+                <p className=" text-lg font-medium">{book.userName}</p>
               </div>
             </div>
           </div>
