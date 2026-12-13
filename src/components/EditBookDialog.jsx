@@ -63,10 +63,13 @@ export default function EditBookDialog({ book, userEmail, onClose, onSaved }) {
       if (hasNewImage) {
         const uploadData = new FormData();
         uploadData.append("image", imageFile);
-        const uploadRes = await fetch("/api/upload", {
-          method: "POST",
-          body: uploadData,
-        });
+        const uploadRes = await fetch(
+          `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`,
+          {
+            method: "POST",
+            body: uploadData,
+          },
+        );
         const uploaded = await uploadRes.json();
         if (!uploadRes.ok)
           throw new Error(uploaded.error || "Image upload failed.");
@@ -81,8 +84,8 @@ export default function EditBookDialog({ book, userEmail, onClose, onSaved }) {
         image: imageUrl,
       };
 
-      const res = await fetch(`${API}/books/${book.id}`, {
-        method: "PUT",
+      const res = await fetch(`${API}/books/${book._id}`, {
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...updates, userEmail }),
       });

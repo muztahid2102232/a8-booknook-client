@@ -68,7 +68,7 @@ export default function MyBooksPage() {
   }
 
   function handleSaved(updated) {
-    setBooks((prev) => prev.map((b) => (b.id === updated.id ? updated : b)));
+    setBooks((prev) => prev.map((b) => (b._id === updated._id ? updated : b)));
   }
 
   if (isPending) {
@@ -179,11 +179,11 @@ export default function MyBooksPage() {
 
       {editingBook && (
         <EditBookDialog
-          key={editingBook.id}
+          key={editingBook._id}
           book={editingBook}
           userEmail={email}
           onClose={() => setEditingBook(null)}
-        //   onSaved={handleSaved}
+          onSaved={handleSaved}
         />
       )}
 
