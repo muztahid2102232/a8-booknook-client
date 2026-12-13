@@ -16,6 +16,7 @@ export default function MyBooksPage() {
   const { data: session, isPending } = useSession();
   const email = session?.user?.email;
 
+
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -24,12 +25,12 @@ export default function MyBooksPage() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (!email) return;
-
-    async function loadBooks() {
-      try {
+      
+      async function loadBooks() {
+          try {
+          if (!email) return;
         const res = await fetch(
-          `${NEXT_PUBLIC_SERVER_URL}/my-books?email=${encodeURIComponent(email)}`,
+          `${API}/books/${email}`,
           { cache: "no-store" },
         );
         const data = await res.json();
@@ -48,7 +49,7 @@ export default function MyBooksPage() {
   async function handleDelete() {
     setDeleting(true);
     try {
-      const res = await fetch(`${NEXT_PUBLIC_SERVER_URL}/books/${deletingBook.id}`, {
+      const res = await fetch(`${API}/books/${deletingBook._id}`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userEmail: email }),
@@ -56,7 +57,7 @@ export default function MyBooksPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not delete the book.");
 
-      setBooks((prev) => prev.filter((b) => b.id !== deletingBook.id));
+      setBooks((prev) => prev.filter((b) => b._id !== deletingBook._id));
       toast.success("Book deleted successfully.");
       setDeletingBook(null);
     } catch (err) {
@@ -92,7 +93,7 @@ export default function MyBooksPage() {
     <section className="px-10 py-12">
       <div className="mb-10 text-center">
         <h1 className="font-heading text-4xl mb-2">My Books</h1>
-        <p className="font-sans text-gray-500">
+        <p className="font-dmsans text-gray-500">
           Manage the books you have added.
         </p>
       </div>
@@ -104,14 +105,14 @@ export default function MyBooksPage() {
       )}
 
       {error && (
-        <p className="py-20 text-center font-sans text-red-500">{error}</p>
+        <p className="py-20 text-center font-dmsans text-red-500">{error}</p>
       )}
 
       {!loading && !error && books.length === 0 && (
-        <div className="py-20 text-center font-sans text-gray-500">
+        <div className="py-20 text-center font-dmsans text-gray-500">
           <p className="mb-4">You haven&apos;t added any books yet.</p>
           <Link
-            href="/add-books"
+            href="/add-book"
             className="rounded-full bg-[#4F46E5] px-6 py-2.5 text-white transition-colors hover:bg-[#4338CA]"
           >
             Add a book
@@ -123,7 +124,7 @@ export default function MyBooksPage() {
         <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {books.map((book) => (
             <div
-              key={book.id}
+              key={book._id}
               className="flex h-full flex-col overflow-hidden rounded-xl border border-[#EAEAEA] bg-white"
             >
               <div className="relative aspect-4/3 w-full bg-gray-100">
@@ -182,7 +183,7 @@ export default function MyBooksPage() {
           book={editingBook}
           userEmail={email}
           onClose={() => setEditingBook(null)}
-          onSaved={handleSaved}
+        //   onSaved={handleSaved}
         />
       )}
 

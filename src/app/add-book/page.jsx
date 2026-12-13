@@ -76,6 +76,7 @@ export default function AddBookPage() {
           image: uploaded.data.url,
           description: formData.get("description"),
           userName: session.user.name,
+          userEmail: session.user.email,
         }),
       });
       const data = await res.json();
