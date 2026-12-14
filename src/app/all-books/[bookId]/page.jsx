@@ -1,19 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Mail } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import BorrowButton from "@/components/BorrowButton";
+
+const API = process.env.NEXT_PUBLIC_SERVER_URL || process.env.SERVER_URL;
 
 async function getBook(bookId) {
   try {
-    const res = await fetch(`${process.env.SERVER_URL}/books/${bookId}`, {
+    const res = await fetch(`${API}/books/${encodeURIComponent(bookId)}`, {
       cache: "no-store",
     });
-    const data = await res.json();
-    console.log("Fetched book data:", data);
-    if (!res.ok) {
-      return { book: null, error: data.error || "Could not load the book." };
+    const data = await res.json().catch(() => null);
+
+    if (res.ok && data && !Array.isArray(data) && data._id) {
+      return { book: data, error: "" };
     }
-    return { book: data, error: "" };
+
+    // Fallback when a backend /books/:email route shadows /books/:id
+    if (Array.isArray(data) || !res.ok || !data) {
+      const listRes = await fetch(`${API}/books`, { cache: "no-store" });
+      if (listRes.ok) {
+        const books = await listRes.json();
+        const matched = Array.isArray(books)
+          ? books.find((item) => item._id?.toString() === bookId)
+          : null;
+        if (matched) {
+          return { book: matched, error: "" };
+        }
+        return { book: null, error: "Book not found." };
+      }
+    }
+
+    return { book: null, error: data?.error || "Could not load the book." };
   } catch (err) {
     return { book: null, error: "Could not load the book." };
   }
@@ -23,7 +41,6 @@ async function getBook(bookId) {
 export default async function BookDetailsPage({ params }) {
   const { bookId } = await params;
   const { book, error } = await getBook(bookId);
-  console.log("Book details:", book, "Error:", error);
 
   if (error || !book) {
     return (
@@ -37,7 +54,6 @@ export default async function BookDetailsPage({ params }) {
   }
 
 
-  const initial = book.userName?.charAt(0).toUpperCase() || "?";
   return (
     <section className="mx-auto max-w-6xl px-6 py-12 md:px-10">
       <Link
@@ -95,7 +111,11 @@ export default async function BookDetailsPage({ params }) {
             </div>
           </div>
 
-          <BorrowButton bookId={bookId} />
+          <BorrowButton
+            bookId={bookId}
+            bookTitle={book.title}
+            bookImage={book.image}
+          />
         </div>
       </div>
     </section>

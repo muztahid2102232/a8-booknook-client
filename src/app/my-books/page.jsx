@@ -25,25 +25,41 @@ export default function MyBooksPage() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-      
-      async function loadBooks() {
-          try {
-          if (!email) return;
+    if (!email) return;
+
+    let cancelled = false;
+    async function loadBooks() {
+      setLoading(true);
+      setError("");
+      try {
         const res = await fetch(
-          `${API}/books/${email}`,
+          `${API}/books?email=${encodeURIComponent(email)}`,
           { cache: "no-store" },
         );
-        const data = await res.json();
+        const data = await res.json().catch(() => null);
         if (!res.ok)
-          throw new Error(data.error || "Could not load your books.");
-        setBooks(data);
+          throw new Error(data?.error || "Could not load your books.");
+        if (!cancelled) {
+          const userBooks = Array.isArray(data)
+            ? data.filter((book) => book.userEmail === email)
+            : [];
+          setBooks(userBooks);
+        }
       } catch (err) {
-        setError(err.message);
+        if (!cancelled) {
+          setError(err.message);
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     }
     loadBooks();
+
+    return () => {
+      cancelled = true;
+    };
   }, [email]);
 
   async function handleDelete() {
