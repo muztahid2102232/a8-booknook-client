@@ -35,6 +35,11 @@ export default function AddBookPage() {
       setError("Please select a category.");
       return;
     }
+    const totalCopies = Number(formData.get("totalCopies"));
+    if (!Number.isInteger(totalCopies) || totalCopies < 1) {
+      setError("Total copies must be a whole number of at least 1.");
+      return;
+    }
     if (!imageFile || imageFile.size === 0) {
       setError("Please choose a book image.");
       return;
@@ -75,6 +80,7 @@ export default function AddBookPage() {
           category,
           image: uploaded.data.url,
           description: formData.get("description"),
+          totalCopies,
           userName: session.user.name,
           userEmail: session.user.email,
         }),
@@ -106,7 +112,10 @@ export default function AddBookPage() {
 
   return (
     <section className="flex justify-center bg-[#FAFAFA] px-6 py-12">
-      <form onSubmit={handleSubmit} className="w-full bg-[#FFFFFF] max-w-xl space-y-5 p-13.5 rounded-2xl">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full bg-[#FFFFFF] max-w-xl space-y-5 p-13.5 rounded-2xl"
+      >
         <div className="text-center mb-5">
           <h1 className="font-heading  text-4xl mb-1">Add a new book</h1>
           <p className="font-dmsans text-gray-500">
@@ -169,6 +178,18 @@ export default function AddBookPage() {
             name="description"
             placeholder="Write a short description of the book"
             rows={4}
+            required
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="totalCopies">Total copies</Label>
+          <Input
+            id="totalCopies"
+            name="totalCopies"
+            type="number"
+            min="1"
+            step="1"
+            defaultValue="1"
             required
           />
         </div>

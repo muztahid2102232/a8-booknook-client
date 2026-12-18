@@ -17,11 +17,20 @@ import {
 
 const API = process.env.NEXT_PUBLIC_SERVER_URL;
 
-export default function BorrowButton({ bookId, bookTitle, bookImage }) {
+export default function BorrowButton({
+  bookId,
+  bookTitle,
+  bookImage,
+  availableCopies = 0,
+  totalCopies = 0,
+}) {
   const router = useRouter();
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [copies, setCopies] = useState(availableCopies);
+
+  const notAvailable = copies <= 0;
 
   function handleOpen() {
     if (!session) {
@@ -49,16 +58,20 @@ export default function BorrowButton({ bookId, bookTitle, bookImage }) {
       });
 
       const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
+        if (response.status === 409) setCopies(0);
         throw new Error(data.error || "Could not borrow this book.");
       }
 
+      setCopies((c) => c - 1);
       toast.success("Book borrowed successfully!");
       setOpen(false);
     } catch (err) {
       toast.error(
         err.message || "Could not borrow this book. Please try again.",
       );
+      setOpen(false);
     } finally {
       setLoading(false);
     }
@@ -66,13 +79,22 @@ export default function BorrowButton({ bookId, bookTitle, bookImage }) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={handleOpen}
-        className="w-full rounded-full bg-[#6366F1] px-8 py-3 font-sans text-lg text-white transition-colors hover:bg-[#4338CA] md:w-fit"
-      >
-        Borrow This Book
-      </button>
+      <div className="flex flex-col gap-3 md:items-start">
+        <p className="font-dmsans text-sm text-gray-500">
+          {notAvailable
+            ? "No copies left right now."
+            : `${copies} of ${totalCopies} copies available`}
+        </p>
+
+        <button
+          type="button"
+          onClick={handleOpen}
+          disabled={notAvailable}
+          className="w-full rounded-full bg-[#6366F1] px-8 py-3 font-sans text-lg text-white transition-colors hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 disabled:hover:bg-gray-300 md:w-fit"
+        >
+          {notAvailable ? "Not Available" : "Borrow This Book"}
+        </button>
+      </div>
 
       <Dialog open={open} onOpenChange={(value) => !loading && setOpen(value)}>
         <DialogContent className="sm:max-w-md">

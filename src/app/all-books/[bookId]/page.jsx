@@ -115,6 +115,8 @@ export default async function BookDetailsPage({ params }) {
             bookId={bookId}
             bookTitle={book.title}
             bookImage={book.image}
+            availableCopies={book.availableCopies}
+            totalCopies={book.totalCopies}
           />
         </div>
       </div>
