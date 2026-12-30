@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import verifyToken from "@/lib/VerifyToken";
 
 const API = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -46,9 +47,13 @@ export default function BorrowButton({
     setLoading(true);
 
     try {
+      const token = await verifyToken();
       const response = await fetch(`${API}/borrows`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({
           bookId,
           bookTitle,

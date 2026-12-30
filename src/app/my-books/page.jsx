@@ -9,13 +9,13 @@ import { useSession } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import EditBookDialog from "@/components/EditBookDialog";
 import DeleteBookDialog from "@/components/DeleteBookDialog";
+import verifyToken from "@/lib/VerifyToken";
 
 const API = process.env.NEXT_PUBLIC_SERVER_URL;
 
 export default function MyBooksPage() {
   const { data: session, isPending } = useSession();
   const email = session?.user?.email;
-
 
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -32,9 +32,14 @@ export default function MyBooksPage() {
       setLoading(true);
       setError("");
       try {
+      const token = await verifyToken();
+
         const res = await fetch(
           `${API}/books?email=${encodeURIComponent(email)}`,
-          { cache: "no-store" },
+          {
+            cache: "no-store",
+            headers: { authorization: `Bearer ${token}` },
+          },
         );
         const data = await res.json().catch(() => null);
         if (!res.ok)
@@ -65,9 +70,13 @@ export default function MyBooksPage() {
   async function handleDelete() {
     setDeleting(true);
     try {
+            const token = await verifyToken();
+
       const res = await fetch(`${API}/books/${deletingBook._id}`, {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          authorization: `Bearer ${token}`,
+          "Content-Type": "application/json" },
         body: JSON.stringify({ userEmail: email }),
       });
       const data = await res.json();

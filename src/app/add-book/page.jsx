@@ -14,8 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useSession } from "@/lib/auth-client";
-import { authClient } from "@/lib/auth-client"
-import { jwt } from "better-auth";
+import verifyToken from "@/lib/VerifyToken";
 
 const categories = ["Fiction", "Science", "History", "Kids", "Others"];
 
@@ -25,9 +24,7 @@ export default function AddBookPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-
-
-async function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setError("");
     const formElement = e.currentTarget;
@@ -72,17 +69,13 @@ async function handleSubmit(e) {
       if (!uploadRes.ok)
         throw new Error(uploaded.error || "Image upload failed.");
 
-
-
-
-
-      
+      const token = await verifyToken();
 
       // 2. Save the book in the database
       const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/books`, {
         method: "POST",
         headers: {
-          authorization: `Bearer ${tokenData?.token}`,
+          authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({

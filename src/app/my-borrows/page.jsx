@@ -6,6 +6,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { CalendarDays, Undo2 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
+import verifyToken from "@/lib/VerifyToken";
 
 const API = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -19,6 +20,7 @@ function formatDate(value) {
 
 export default function MyBorrowsPage() {
   const { data: session, isPending } = useSession();
+  console.log("Session data:", session); // Log the session data for debugging
   const email = session?.user?.email;
 
   const [borrows, setBorrows] = useState([]);
@@ -31,9 +33,14 @@ export default function MyBorrowsPage() {
 
     async function loadBorrows() {
       try {
+        const token = await verifyToken();
+        console.log("JWT Token for borrows:", token); // Log the token for debugging
         const res = await fetch(
           `${API}/borrows?email=${encodeURIComponent(email)}`,
-          { cache: "no-store" },
+          {
+            cache: "no-store",
+            headers: { authorization: `Bearer ${token}` },
+          },
         );
         const data = await res.json();
         if (!res.ok)
@@ -51,9 +58,13 @@ export default function MyBorrowsPage() {
   async function handleReturnBook(id) {
     setReturningId(id);
     try {
+      const token = await verifyToken();
       const res = await fetch(`${API}/borrows/${id}`, {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({ userEmail: email }),
       });
       const data = await res.json();
@@ -155,7 +166,7 @@ export default function MyBorrowsPage() {
 
           {!loading && !error && borrows.length > 0 && (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left font-dmsans">
+              <table className="w-full min-w-160 text-left font-dmsans">
                 <thead className="bg-[#F0F0FF] text-[#25254B]">
                   <tr>
                     <th className="rounded-l-lg px-6 py-4 font-medium">

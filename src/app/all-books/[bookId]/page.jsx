@@ -2,13 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import BorrowButton from "@/components/BorrowButton";
+import verifyToken from "@/lib/VerifyToken";
 
 const API = process.env.NEXT_PUBLIC_SERVER_URL || process.env.SERVER_URL;
 
 async function getBook(bookId) {
   try {
+    const token = await verifyToken();
     const res = await fetch(`${API}/books/${encodeURIComponent(bookId)}`, {
       cache: "no-store",
+      headers: {
+        authorization: `Bearer ${token}`,
+      },
     });
     const data = await res.json().catch(() => null);
 

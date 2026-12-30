@@ -20,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import verifyToken from "@/lib/VerifyToken";
 
 const API = process.env.NEXT_PUBLIC_SERVER_URL;
 const categories = ["Fiction", "Science", "History", "Kids", "Others"];
@@ -83,10 +84,12 @@ export default function EditBookDialog({ book, userEmail, onClose, onSaved }) {
         description: form.description.trim(),
         image: imageUrl,
       };
+      const token = await verifyToken();
+
 
       const res = await fetch(`${API}/books/${book._id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ ...updates, userEmail }),
       });
       const data = await res.json();

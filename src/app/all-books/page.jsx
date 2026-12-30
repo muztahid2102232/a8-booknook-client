@@ -7,6 +7,7 @@ export default async function AllBooksPage() {
         cache: "no-store",
     });
     const books = await res.json();
+    console.log("Fetched books:", books); // Log the fetched books for debugging
 
 
   return (
