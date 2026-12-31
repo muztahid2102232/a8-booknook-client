@@ -14,14 +14,15 @@ const Footer = () => {
     { icon: Clock, text: "Sat to Thu, 9 AM to 6 PM" },
   ];
   return (
-    <footer className="flex flex-col gap-6 px-10 py-8 bg-[#111111] text-[#CFCFCF] border-t border-[#EAEAEA]">
+    <footer className="flex flex-col gap-6 px-4 py-8 sm:px-6 md:px-10 bg-[#111111] text-[#CFCFCF] border-t border-[#EAEAEA]">
       {/* Row: logo, social links, contact info */}
-      <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <Image
             alt="BookNook logo"
             width={200}
             height={200}
+            className="h-auto max-w-full"
             src="/booknook-logo-dark.svg"
           />
           <p className="text-[16px] font-dmsans">
@@ -38,8 +39,8 @@ const Footer = () => {
           <h4 className="text-xl font-dmsans mb-2">Contact us</h4>
           <ul className="flex flex-col gap-3 font-dmsans">
             {contacts.map(({ icon: Icon, text, href }) => (
-              <li key={text} className="flex items-center gap-3">
-                <Icon className="size-4.5 text-[#818CF8]" />
+              <li key={text} className="flex items-center gap-3 break-all">
+                <Icon className="size-4.5 shrink-0 text-[#818CF8]" />
                 {href ? (
                   <a
                     href={href}

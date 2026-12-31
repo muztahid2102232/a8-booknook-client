@@ -30,6 +30,7 @@ export default function MyBorrowsPage() {
 
   useEffect(() => {
     if (!email) return;
+    console.log("Fetching borrows for email:", email); // Log the email for debugging
 
     async function loadBorrows() {
       try {
@@ -100,9 +101,9 @@ export default function MyBorrowsPage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="flex h-48 items-center justify-center px-4 text-center md:h-56">
+      <section className="flex min-h-48 items-center justify-center px-4 py-8 text-center md:h-56 md:py-0">
         <div>
-          <h1 className="mb-2 font-heading text-3xl text-black md:text-4xl">
+          <h1 className="mb-2 font-heading text-2xl text-black sm:text-3xl md:text-4xl">
             My Borrowed Books
           </h1>
           <p className="mt-3 font-dmsans text-sm text-gray-500 md:text-lg">
@@ -165,8 +166,82 @@ export default function MyBorrowsPage() {
           )}
 
           {!loading && !error && borrows.length > 0 && (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-160 text-left font-dmsans">
+            <>
+              {/* Mobile cards: keeps Return Book button visible without horizontal scrolling */}
+              <div className="space-y-4 md:hidden">
+                {borrows.map((borrow) => {
+                  const overdue = new Date(borrow.returnDate) < new Date();
+
+                  return (
+                    <div
+                      key={borrow._id}
+                      className="rounded-xl border border-gray-100 bg-white p-4 font-dmsans shadow-xs"
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-lg border bg-gray-100">
+                          <Image
+                            src={borrow.bookImage}
+                            alt={borrow.bookTitle}
+                            fill
+                            sizes="80px"
+                            className="object-cover"
+                          />
+                        </div>
+
+                        <div className="min-w-0 flex-1 space-y-2">
+                          <Link
+                            href={`/all-books/${borrow.bookId}`}
+                            className="block break-words font-medium text-[#171738] hover:text-[#4F46E5]"
+                          >
+                            {borrow.bookTitle}
+                          </Link>
+
+                          <div className="text-xs text-gray-600 sm:text-sm">
+                            <p className="mb-0.5 text-gray-500">Borrow Date</p>
+                            <span className="inline-flex items-center gap-1.5">
+                              <CalendarDays className="size-4 text-gray-400" />
+                              {formatDate(borrow.borrowDate)}
+                            </span>
+                          </div>
+
+                          <div className="text-xs sm:text-sm">
+                            <p className="mb-0.5 text-gray-500">Return Date</p>
+                            <span
+                              className={`inline-flex items-center gap-1.5 font-medium ${
+                                overdue ? "text-red-600" : "text-[#4F46E5]"
+                              }`}
+                            >
+                              <CalendarDays className="size-4" />
+                              {formatDate(borrow.returnDate)}
+                              {overdue && (
+                                <span className="text-xs">(overdue)</span>
+                              )}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 border-t border-gray-100 pt-3">
+                        <button
+                          type="button"
+                          onClick={() => handleReturnBook(borrow._id)}
+                          disabled={returningId === borrow._id}
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#6366F1] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <Undo2 className="size-4" />
+                          {returningId === borrow._id
+                            ? "Returning..."
+                            : "Return Book"}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Tablet and desktop table */}
+              <div className="hidden overflow-x-auto md:block">
+                <table className="w-full min-w-160 text-left font-dmsans">
                 <thead className="bg-[#F0F0FF] text-[#25254B]">
                   <tr>
                     <th className="rounded-l-lg px-6 py-4 font-medium">
@@ -250,7 +325,8 @@ export default function MyBorrowsPage() {
                   })}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </>
           )}
         </div>
       </section>

@@ -58,18 +58,18 @@ export default function BorrowButton({
           bookId,
           bookTitle,
           bookImage,
-          userEmail: session.user.email,
+          userEmail: session?.user?.email,
         }),
       });
 
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        if (response.status === 409) setCopies(0);
+        if (data.code === "NO_COPIES") setCopies(0);
         throw new Error(data.error || "Could not borrow this book.");
       }
 
-      setCopies((c) => c - 1);
+      setCopies((c) => Math.max(0, c - 1));
       toast.success("Book borrowed successfully!");
       setOpen(false);
     } catch (err) {
@@ -134,7 +134,7 @@ export default function BorrowButton({
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex flex-wrap justify-end gap-3 pt-2">
               <Button
                 type="button"
                 variant="outline"

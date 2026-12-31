@@ -57,33 +57,33 @@ const data = Object.fromEntries(formData.entries());
       }
 
   return (
-    <section className="grid min-h-[calc(100vh-80px)] md:grid-cols-2 p-15">
+    <section className="grid min-h-[calc(100vh-80px)] md:grid-cols-2 p-4 sm:p-6 md:p-10 lg:p-15">
       {/* Left: image (hidden on small screens) */}
-      <div className="relative hidden md:block rounded-bl-2xl rounded-tl-2xl">
+      <div className="relative hidden md:block rounded-bl-2xl rounded-tl-2xl overflow-hidden">
         <Image
           src="/reading-books-1.jpg"
           alt="Books on a shelf"
           fill
-          sizes="100%"
+          sizes="(min-width: 768px) 50vw, 100vw"
           priority 
           className="object-cover "
         />
         <div className="absolute inset-0 bg-black/60" />
-        <div className="absolute top-50 left-30 right-10 text-white">
-          <h2 className="font-dmsans text-4xl mb-2">
+        <div className="absolute top-50 left-6 right-6 lg:left-12 lg:right-10 xl:left-30 text-white">
+          <h2 className="font-dmsans text-3xl lg:text-4xl mb-2">
             <span className="text-[#6366F1]">Welcome</span> back
           </h2>
-          <p className="font-dmsans text-lg text-[#E5E5E5]">
+          <p className="font-dmsans text-base lg:text-lg text-[#E5E5E5]">
             Sign in to continue borrowing and sharing books.
           </p>
         </div>
       </div>
 
       {/* Right: form */}
-      <div className="flex items-center justify-center bg-white px-6 py-12">
+      <div className="flex items-center justify-center bg-white px-4 py-8 sm:px-6 sm:py-12">
         <form onSubmit={handleSubmit} className="w-full max-w-md space-y-6">
           <div>
-            <h1 className="font-heading text-4xl mb-1">Login</h1>
+            <h1 className="font-heading text-3xl sm:text-4xl mb-1">Login</h1>
             <p className="font-dmsans text-gray-500">
               Enter your details to access your account.
             </p>

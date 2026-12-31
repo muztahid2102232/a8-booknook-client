@@ -25,16 +25,16 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="w-full bg-[#F8F8FF] px-6 py-16 md:px-10">
+    <section className="w-full bg-[#F8F8FF] px-4 py-12 sm:px-6 md:px-10 md:py-16">
       <div className="mb-12 text-center">
-        <h2 className="mb-2 font-heading text-4xl">How Borrowing Works</h2>
+        <h2 className="mb-2 font-heading text-3xl sm:text-4xl">How Borrowing Works</h2>
         <p className="font-dmsans text-gray-500">
           Four simple steps from browsing to returning.
         </p>
         <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-[#818CF8]" />
       </div>
 
-      <div className="grid w-full gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4">
         {steps.map((step, index) => {
           const Icon = step.icon;
           return (

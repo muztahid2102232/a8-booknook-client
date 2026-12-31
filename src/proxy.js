@@ -13,5 +13,5 @@ export async function proxy(request) {
   }
 }
 export const config = {
-  matcher: ["/add-book", "/my-books", "/my-borrows"],
+  matcher: ["/add-book", "/my-books", "/my-borrows", "/all-books/:id"],
 };

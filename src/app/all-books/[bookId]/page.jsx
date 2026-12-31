@@ -60,7 +60,7 @@ export default async function BookDetailsPage({ params }) {
 
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-12 md:px-10">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:px-10 md:py-12">
       <Link
         href="/all-books"
         className="mb-8 inline-flex items-center gap-2 font-sans text-gray-500 transition-colors hover:text-[#6366F1]"
@@ -83,23 +83,23 @@ export default async function BookDetailsPage({ params }) {
         </div>
 
         {/* Right: details */}
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           <span className="w-fit rounded-full bg-[#818CF8]/15 px-4 py-1 font-sans text-sm font-medium text-[#4F46E5]">
             {book.category}
           </span>
 
           <div>
-            <h1 className="font-heading text-4xl leading-tight md:text-5xl">
+            <h1 className="font-heading break-words text-3xl leading-tight sm:text-4xl md:text-5xl">
               {book.title}
             </h1>
-            <p className="mt-2 font-sans text-xl text-gray-500">
+            <p className="mt-2 font-sans break-words text-lg text-gray-500 sm:text-xl">
               by {book.author}
             </p>
           </div>
 
           <div>
             <h2 className="mb-2 font-sans text-lg font-medium">Description</h2>
-            <p className="font-sans leading-relaxed text-gray-600">
+            <p className="font-sans break-words leading-relaxed text-gray-600">
               {book.description}
             </p>
           </div>

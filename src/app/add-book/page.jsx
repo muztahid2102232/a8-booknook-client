@@ -115,13 +115,13 @@ export default function AddBookPage() {
   }
 
   return (
-    <section className="flex justify-center bg-[#FAFAFA] px-6 py-12">
+    <section className="flex justify-center bg-[#FAFAFA] px-4 py-8 sm:px-6 md:py-12">
       <form
         onSubmit={handleSubmit}
-        className="w-full bg-[#FFFFFF] max-w-xl space-y-5 p-13.5 rounded-2xl"
+        className="w-full bg-[#FFFFFF] max-w-xl space-y-5 p-6 sm:p-10 md:p-13.5 rounded-2xl"
       >
         <div className="text-center mb-5">
-          <h1 className="font-heading  text-4xl mb-1">Add a new book</h1>
+          <h1 className="font-heading text-3xl sm:text-4xl mb-1">Add a new book</h1>
           <p className="font-dmsans text-gray-500">
             Share a book with the BookNook community.
           </p>

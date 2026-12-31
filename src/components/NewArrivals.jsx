@@ -18,9 +18,9 @@ export default async function NewArrivals() {
   const books = await getLatestBooks();
 
   return (
-    <section className="w-full px-6 py-16 md:px-10">
+    <section className="w-full px-4 py-12 sm:px-6 md:px-10 md:py-16">
       <div className="mb-10 text-center">
-        <h2 className="mb-2 font-heading text-4xl">New Arrivals</h2>
+        <h2 className="mb-2 font-heading text-3xl sm:text-4xl">New Arrivals</h2>
         <p className="font-dmsans text-gray-500">
           Fresh books just added by our community.
         </p>
@@ -32,7 +32,7 @@ export default async function NewArrivals() {
           No books have been added yet.
         </p>
       ) : (
-        <div className="grid w-full gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {books.map((book) => (
             <div
               key={book._id}

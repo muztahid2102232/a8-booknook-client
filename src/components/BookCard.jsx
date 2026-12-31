@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function BookCard({ book }) {
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#EAEAEA] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <div className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#EAEAEA] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
       {/* Image */}
       <div className="relative aspect-4/3 w-full overflow-hidden bg-gray-100">
         <Image
@@ -22,7 +22,7 @@ export default function BookCard({ book }) {
         </span>
 
         <div className="flex-1">
-          <h3 className="font-heading text-xl leading-snug line-clamp-2">
+          <h3 className="font-heading text-xl leading-snug line-clamp-2 break-words">
             {book.title}
           </h3>
           <p className="mt-1 font-sans text-sm text-gray-500">

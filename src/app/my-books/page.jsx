@@ -115,9 +115,9 @@ export default function MyBooksPage() {
   }
 
   return (
-    <section className="px-10 py-12">
+    <section className="px-4 py-8 sm:px-6 md:px-10 md:py-12">
       <div className="mb-10 text-center">
-        <h1 className="font-heading text-4xl mb-2">My Books</h1>
+        <h1 className="font-heading text-3xl sm:text-4xl mb-2">My Books</h1>
         <p className="font-dmsans text-gray-500">
           Manage the books you have added.
         </p>
@@ -146,7 +146,7 @@ export default function MyBooksPage() {
       )}
 
       {!loading && !error && books.length > 0 && (
-        <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {books.map((book) => (
             <div
               key={book._id}

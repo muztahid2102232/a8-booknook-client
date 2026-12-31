@@ -11,23 +11,23 @@ const categories = [
 
 export default function TopCategories() {
   return (
-    <section className="w-full px-6 py-16 md:px-10">
+    <section className="w-full px-4 py-12 sm:px-6 md:px-10 md:py-16">
       <div className="mb-12 text-center">
-        <h2 className="mb-2 font-heading text-4xl">Top Categories</h2>
+        <h2 className="mb-2 font-heading text-3xl sm:text-4xl">Top Categories</h2>
         <p className="font-dmsans text-gray-500">
           Explore books by the topics you love.
         </p>
         <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-[#818CF8]" />
       </div>
 
-      <div className="grid w-full grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
+      <div className="grid w-full grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-5">
         {categories.map((cat) => {
           const Icon = cat.icon;
           return (
             <Link
               key={cat.name}
               href={`/all-books?category=${cat.name}`}
-              className="group flex flex-col items-center rounded-xl border border-[#EAEAEA] bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-[#818CF8] hover:shadow-lg"
+              className="group flex flex-col items-center rounded-xl border border-[#EAEAEA] bg-white p-4 text-center transition duration-300 hover:-translate-y-1 hover:border-[#818CF8] hover:shadow-lg sm:p-6"
             >
               <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-[#818CF8]/15 transition-colors group-hover:bg-[#6366F1]">
                 <Icon className="size-7 text-[#4F46E5] transition-colors group-hover:text-white" />

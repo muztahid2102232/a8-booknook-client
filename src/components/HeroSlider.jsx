@@ -29,7 +29,7 @@ const slides = [
 
 export default function HeroSlider() {
   return (
-    <section className="relative h-[70vh] w-full overflow-hidden">
+    <section className="relative h-[70vh] min-h-[380px] w-full overflow-hidden">
       {/* Layer 1: slider with image and text in each slide */}
       <div className="absolute inset-0">
         <Swiper
@@ -57,11 +57,11 @@ export default function HeroSlider() {
                 <div className="absolute inset-0 bg-black/50" />
 
                 {/* Changing text: sits in the upper part, above the button */}
-                <div className="absolute inset-x-0 top-0 z-10 flex h-[58%] flex-col items-center justify-end gap-4 px-6 text-center">
-                  <h1 className="font-heading text-4xl md:text-6xl text-white">
+                <div className="absolute inset-x-0 top-0 z-10 flex h-[58%] flex-col items-center justify-end gap-3 px-4 text-center sm:gap-4 sm:px-6">
+                  <h1 className="font-heading text-3xl sm:text-4xl md:text-6xl text-white">
                     {slide.title}
                   </h1>
-                  <p className="font-sans max-w-xl text-lg text-[#E5E5E5]">
+                  <p className="font-sans max-w-xl text-base sm:text-lg text-[#E5E5E5]">
                     {slide.text}
                   </p>
                 </div>
