@@ -30,12 +30,11 @@ Whether you want to discover your next favorite book or organize your library, B
 ### Frontend
 - Next.js 16
 - React 19
-- TypeScript
 - Tailwind CSS 4
 - Swiper.js
 - Lucide React
 - React Icons
-- React Hot Toast
+  
 
 ### Backend & Database
 - Node.js
@@ -44,8 +43,7 @@ Whether you want to discover your next favorite book or organize your library, B
 
 ### Authentication & Validation
 - Better Auth
-- React Hook Form
-- Zod
+- JWT
 
 ### Development Tools
 - Git
